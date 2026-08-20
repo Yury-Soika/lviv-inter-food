@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { MapPin, Menu, Phone, X } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageProvider";
 import { BUSINESS } from "../lib/business";
+import { scrollToSection, scrollToTop } from "../lib/smooth-nav";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { OpenStatus } from "./OpenStatus";
 import { Wordmark } from "./Wordmark";
@@ -66,6 +67,7 @@ export const SiteHeader = () => {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8 md:py-4">
           <Link
             href="/"
+            onClick={scrollToTop}
             className="flex items-center gap-3"
             aria-label={`${BUSINESS.name} — ${t.nav.home}`}
           >
@@ -77,6 +79,7 @@ export const SiteHeader = () => {
               <a
                 key={link.href}
                 href={link.href}
+                onClick={(e) => scrollToSection(e, link.href.slice(1))}
                 className="link-underline text-ink-soft transition-colors hover:text-blue"
               >
                 {link.name}
@@ -123,7 +126,10 @@ export const SiteHeader = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => {
+                    scrollToSection(e, link.href.slice(1));
+                    setMenuOpen(false);
+                  }}
                   className="flex min-h-14 items-center justify-between border-b border-border font-bold text-lg text-ink transition-colors last:border-0 hover:text-blue"
                 >
                   {link.name}

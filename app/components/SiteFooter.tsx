@@ -3,6 +3,7 @@
 import { MapPin, Phone } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageProvider";
 import { ADDRESS_LINES, BUSINESS } from "../lib/business";
+import { scrollToSection } from "../lib/smooth-nav";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { OpenStatus } from "./OpenStatus";
 import { Wordmark } from "./Wordmark";
@@ -29,6 +30,7 @@ export const SiteFooter = () => {
                 <li key={c.id}>
                   <a
                     href="#carry"
+                    onClick={(e) => scrollToSection(e, "carry")}
                     className="link-underline text-white/75 transition-colors hover:text-white"
                   >
                     {c.name}

@@ -6,6 +6,7 @@ import { useLanguage } from "../i18n/LanguageProvider";
 import { ADDRESS_LINES, BUSINESS } from "../lib/business";
 import { OpenStatus } from "./OpenStatus";
 import { CategoryIcon } from "./CategoryIcon";
+import { scrollToSection } from "../lib/smooth-nav";
 
 export const HomePage = () => {
   const { t } = useLanguage();
@@ -41,6 +42,7 @@ export const HomePage = () => {
               </a>
               <a
                 href="#carry"
+                onClick={(e) => scrollToSection(e, "carry")}
                 className="inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full border-2 border-ink px-7 py-3.5 text-[15px] font-bold text-ink transition-colors hover:border-blue hover:text-blue"
               >
                 {t.hero.ctaBrowse}
@@ -62,8 +64,8 @@ export const HomePage = () => {
               </span>
               <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border shadow-[var(--shadow-card-hover)] sm:aspect-[5/6]">
                 <Image
-                  src="/images/store.jpg"
-                  alt={t.feature.imageAlt}
+                  src="/images/hero-placeholder.jpg"
+                  alt=""
                   fill
                   priority
                   sizes="(min-width: 1024px) 480px, 100vw"
