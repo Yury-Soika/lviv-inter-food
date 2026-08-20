@@ -1,6 +1,14 @@
 // Language-independent business facts. Single source of truth for NAP data,
 // opening hours and outbound links, used by the UI and the JSON-LD payload.
 
+// The Plex demo hub hosts this project below /lviv-inter-food. Next's basePath
+// handles framework assets and <Link>, but public/ assets referenced by raw
+// URL (next/image src, OG images) need the prefix applied explicitly.
+export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+
+export const publicPath = (path: string) =>
+  `${BASE_PATH}${path.startsWith("/") ? path : `/${path}`}`;
+
 export const BUSINESS = {
   name: "Lviv International Food Store",
   shortName: "LIF",

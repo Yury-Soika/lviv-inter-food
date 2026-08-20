@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Check, Clock, MapPin, Phone, Plus } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageProvider";
-import { ADDRESS_LINES, BUSINESS } from "../lib/business";
+import { ADDRESS_LINES, BUSINESS, publicPath } from "../lib/business";
 import { OpenStatus } from "./OpenStatus";
 import { CategoryIcon } from "./CategoryIcon";
 import { scrollToSection } from "../lib/smooth-nav";
@@ -64,7 +64,7 @@ export const HomePage = () => {
               </span>
               <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border shadow-[var(--shadow-card-hover)] sm:aspect-[5/6]">
                 <Image
-                  src="/images/hero-placeholder.jpg"
+                  src={publicPath("/images/hero-placeholder.jpg")}
                   alt=""
                   fill
                   priority
@@ -189,7 +189,7 @@ export const HomePage = () => {
           <div className="lg:col-span-8">
             <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-border shadow-[var(--shadow-card)] sm:aspect-[16/9]">
               <Image
-                src="/images/store.jpg"
+                src={publicPath("/images/store.jpg")}
                 alt={t.feature.imageAlt}
                 fill
                 sizes="(min-width: 1024px) 800px, 100vw"
